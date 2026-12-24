@@ -39,6 +39,8 @@ There is also something for people who open the browser console.
 | `sound.js` | Sounds generated on the fly |
 | `game.js` | Controls, page texts and the main loop |
 | `style.css` | Layout, light and dark |
+| `pt-br/index.html` | Portuguese page for search engines, generated from `index.html` |
+| `tools/build-pt.js` | Generates the Portuguese page |
 | `tests/` | Automated tests |
 
 ## How it works
@@ -59,6 +61,12 @@ node --test tests/*.test.js
 They need Node 22 or later and nothing else. The main one is a player that looks ahead and plays every obstacle combo on phone and desktop sizes, to prove that all of them can be beaten. The others check the rules, the sprites and that both languages have the same texts.
 
 GitHub Actions runs them on every push to `main` and on every pull request.
+
+After changing a text in `strings.js` or `index.html`, update the Portuguese page:
+
+```
+node tools/build-pt.js
+```
 
 ## Author
 

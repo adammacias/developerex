@@ -5,9 +5,11 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { COLORS, GLYPHS, INKS, OBSTACLES, PHOTO, SPRITES, STRINGS } = require("./load.js");
+const { buildPortuguesePage, TARGET } = require("../tools/build-pt.js");
 
 const ROOT = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const portuguese = fs.readFileSync(TARGET, "utf8");
 
 /** Lists every key of an object, including the nested ones. */
 const keysOf = (object, prefix = "") =>
@@ -48,13 +50,21 @@ test("index.html has the same English texts as strings.js", () => {
   for (const [, key, text] of [...texts, ...labels]) assert.equal(unescape(text), STRINGS.en.page[key], key);
 });
 
-test("the files used by the page exist", () => {
-  for (const [, file] of html.matchAll(/(?:src|href)="(?!https?:|mailto:)([^"]+)"/g)) {
-    assert.ok(fs.existsSync(path.join(ROOT, file)), file);
+test("the Portuguese page is up to date (node tools/build-pt.js)", () => {
+  assert.equal(portuguese, buildPortuguesePage(html, STRINGS));
+});
+
+test("the files used by both pages exist", () => {
+  for (const [folder, page] of [[ROOT, html], [path.dirname(TARGET), portuguese]]) {
+    for (const [, file] of page.matchAll(/(?:src|href)="(?!https?:|mailto:)([^"]+)"/g)) {
+      assert.ok(fs.existsSync(path.join(folder, file)), file);
+    }
   }
 });
 
 test("the search engine data is valid JSON", () => {
-  const [, json] = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
-  assert.equal(JSON.parse(json).mainEntity.name, "Adam Macias");
+  for (const page of [html, portuguese]) {
+    const [, json] = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.equal(JSON.parse(json).mainEntity.name, "Adam Macias");
+  }
 });

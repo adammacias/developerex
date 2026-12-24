@@ -2,6 +2,7 @@
 
 // Every text, in English and Portuguese. The English ones are also in index.html, for search engines.
 // The page uses data-t for an element's text and data-label for its aria-label.
+// After changing a text, run "node tools/build-pt.js" to update the Portuguese page.
 const STRINGS = {
   en: {
     page: {

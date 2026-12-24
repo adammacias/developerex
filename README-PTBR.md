@@ -39,6 +39,8 @@ Também tem uma surpresa para quem abre o console do navegador.
 | `sound.js` | Sons gerados na hora |
 | `game.js` | Controles, textos da página e laço principal |
 | `style.css` | Layout, claro e escuro |
+| `pt-br/index.html` | Página em português para os buscadores, gerada a partir de `index.html` |
+| `tools/build-pt.js` | Gera a página em português |
 | `tests/` | Testes automáticos |
 
 ## Como funciona
@@ -59,6 +61,12 @@ node --test tests/*.test.js
 Só precisam do Node 22 ou mais novo. O principal é um jogador que olha à frente e joga todas as combinações de obstáculos, em tamanho de celular e de computador, para provar que todas têm saída. Os outros conferem as regras, os sprites e se os dois idiomas têm os mesmos textos.
 
 O GitHub Actions roda os testes a cada push na `main` e a cada pull request.
+
+Depois de mudar um texto em `strings.js` ou `index.html`, atualize a página em português:
+
+```
+node tools/build-pt.js
+```
 
 ## Autor
 

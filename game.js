@@ -53,8 +53,9 @@
     $("restart").hidden = next !== "gameOver";
   }
 
-  /** Uses the saved choice. Without one, Portuguese for browsers set to Portuguese and English for the rest. */
+  /** The Portuguese page is always in Portuguese. The main page uses the saved choice, or else the browser language. */
   function detectLanguage() {
+    if (document.documentElement.lang === "pt-BR") return "pt-BR";
     const saved = storage.read("language");
     if (LANGUAGES.includes(saved)) return saved;
     return (navigator.languages?.[0] ?? navigator.language ?? "").toLowerCase().startsWith("pt") ? "pt-BR" : "en";
@@ -91,6 +92,12 @@
     showMessage();
     showHazards();
     showOptions();
+  }
+
+  /** Keeps the address in step with the language, so a shared link opens in the language on screen. */
+  function updateAddress() {
+    const { href } = document.querySelector(`link[hreflang="${language}"]`);
+    if (new URL(href).origin === location.origin) history.replaceState(null, "", href);
   }
 
   function applyTheme() {
@@ -244,6 +251,7 @@
     language = LANGUAGES.find((other) => other !== language);
     storage.write("language", language);
     translate();
+    updateAddress();
   });
   systemDark.addEventListener("change", applyTheme);
 
@@ -304,6 +312,7 @@
   applyTheme();
   renderer.darkness = renderer.dark ? 1 : 0;
   translate();
+  updateAddress();
   greet();
   requestAnimationFrame((now) => { previous = now; frame(now); });
 })();
