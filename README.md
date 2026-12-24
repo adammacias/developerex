@@ -1,5 +1,7 @@
 # Developerex
 
+[![Tests](https://github.com/adammacias/developerex/actions/workflows/tests.yml/badge.svg)](https://github.com/adammacias/developerex/actions/workflows/tests.yml)
+
 **English** | [Português](README-PTBR.md)
 
 Chrome's dino game, 65 million years later. Now it's a developer dodging bugs, unreviewed PRs and `npm install`, with a coffee every now and then.
@@ -37,6 +39,7 @@ There is also something for people who open the browser console.
 | `sound.js` | Sounds generated on the fly |
 | `game.js` | Controls, page texts and the main loop |
 | `style.css` | Layout, light and dark |
+| `tests/` | Automated tests |
 
 ## How it works
 
@@ -46,6 +49,16 @@ There is also something for people who open the browser console.
 - Prizes show up along the way: a coffee, with one of five random effects, or Claude, who runs along and resolves the obstacles.
 - The language follows the browser: Portuguese for people who use it in Portuguese, English for everyone else.
 - The theme follows the system and can be set to light or dark. In the dark theme, night in the game becomes day.
+
+## Tests
+
+```
+node --test tests/*.test.js
+```
+
+They need Node 22 or later and nothing else. The main one is a player that looks ahead and plays every obstacle combo on phone and desktop sizes, to prove that all of them can be beaten. The others check the rules, the sprites and that both languages have the same texts.
+
+GitHub Actions runs them on every push to `main` and on every pull request.
 
 ## Author
 
