@@ -51,7 +51,7 @@ Também tem uma surpresa para quem abre o console do navegador.
 
 **Adam Macias**, Arquiteto de software, Engenheiro de IA e Analista de segurança da informação. JavaScript e TypeScript de ponta a ponta, com React, Next.js, Vue, Nuxt, Node.js e NestJS.
 
-[LinkedIn](https://www.linkedin.com/in/adamrmac) | [GitHub](https://github.com/adammacias) | [macias.dev](https://macias.dev)
+[LinkedIn](https://www.linkedin.com/in/adamrmac) | [GitHub](https://github.com/adammacias) | [macias.dev](https://macias.dev) | [public@macias.dev](mailto:public@macias.dev)
 
 ## Marcas
 
