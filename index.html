@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+
+        #######
+      ##########        Hi there, source code reader.
+      ###  ....         I would have done the same.
+      ## ..O.O.
+       # ......         No framework, no build and no node_modules here
+         ..--.          (except the one running towards you).
+      ########
+     ##########         Start with engine.js: the rules, with no screen.
+     ..####[====]       Then open the console and type:  coffee()  or  claude()
+      ########
+      ###  ###          Like it? The buttons on the game over screen lead to me.
+      ###  ###
+
+
+      [pt-BR]           Oi, você que abriu o código-fonte.
+                        Eu faria a mesma coisa.
+
+                        Aqui não tem framework, build nem node_modules
+                        (só o que vem correndo na sua direção).
+
+                        Comece por engine.js: são as regras, sem tela.
+                        Depois abra o console e digite:  cafe()  ou  claude()
+
+                        Gostou? Os botões do fim de jogo levam até mim.
+
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Adam Macias / Software Architect &amp; AI Engineer</title>
+<meta name="description" content="Adam Macias: software architect, AI engineer and information security analyst. JavaScript, TypeScript, React and NestJS, end to end. Come and play.">
+<meta name="author" content="Adam Macias">
+<link rel="canonical" href="https://macias.dev/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://macias.dev/">
+<meta property="og:image" content="https://macias.dev/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Adam Macias, Software Architect, AI Engineer and Information Security Analyst, as a pixel art game character">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:title" content="Adam Macias / Software Architect &amp; AI Engineer">
+<meta property="og:description" content="Jump the bugs, grab the coffee and meet the person behind the code.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>
+  // Applies the theme before the first paint, so a dark page does not flash white.
+  (() => {
+    let theme = null;
+    try { theme = localStorage.getItem("developerex-theme"); } catch { /* follow the system */ }
+    const dark = theme === "dark" || (theme !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.classList.toggle("night", dark);
+  })();
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://macias.dev/",
+  "name": "Adam Macias, Software Architect, AI Engineer and Information Security Analyst",
+  "inLanguage": [
+    "en",
+    "pt-BR"
+  ],
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Adam Macias",
+    "url": "https://macias.dev/",
+    "jobTitle": [
+      "Software Architect",
+      "AI Engineer",
+      "Information Security Analyst"
+    ],
+    "description": "Developer who takes projects from design to deploy, focused on AI engineering and defensive cybersecurity.",
+    "knowsAbout": [
+      "JavaScript",
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Vue",
+      "Nuxt",
+      "Node.js",
+      "Express",
+      "NestJS",
+      "Backend for Frontend",
+      "Software architecture",
+      "Full stack development",
+      "Design systems",
+      "GitHub Actions",
+      "AI engineering",
+      "Defensive cybersecurity"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/adamrmac",
+      "https://github.com/adammacias",
+      "https://linkedin.macias.dev",
+      "https://github.macias.dev"
+    ]
+  }
+}
+</script>
+</head>
+<body>
+<a id="star" href="https://github.com/adammacias/developerex" target="_blank" rel="noopener" data-label="starLabel" aria-label="Star this game on GitHub">
+  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1l2.2 4.45 4.9.7-3.55 3.47.84 4.88L8 12.2l-4.39 2.3.84-4.88L.9 6.15l4.9-.7z"/></svg>
+  Star
+</a>
+<main>
+  <div id="game">
+    <canvas id="screen" role="img" data-label="gameLabel" aria-label="Running game: a developer jumps and ducks to dodge obstacles"></canvas>
+    <button id="restart" type="button" data-label="restartLabel" aria-label="Play again" hidden>
+      <svg viewBox="0 0 18 16" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h16v1h1v14h-1v1H1v-1H0V1h1z" fill="currentColor"/><path d="M5 4h6V2h2v2h1v2h-1v2h-2V6H6v5h7V9h2v4H4V5h1z" fill="var(--bg)"/></svg>
+    </button>
+  </div>
+  <div id="touch">
+    <button id="duckButton" type="button" data-t="duck">Duck</button>
+    <button id="jumpButton" type="button" data-t="jump">Jump</button>
+  </div>
+  <section id="message">
+    <div aria-live="polite">
+      <p id="title">Running in production.</p>
+      <p id="text" hidden></p>
+    </div>
+    <h1><strong>Adam Macias</strong> <span data-t="roles">Software Architect, AI Engineer and Information Security Analyst</span></h1>
+    <div id="hints">
+      <p data-t="tryThis">Try:</p>
+      <ul>
+        <li id="controls" data-t="controls">Space to jump and down arrow to duck</li>
+        <li id="hazards">Dodging: bugs</li>
+        <li data-t="prizes">Grabbing the coffee, and Claude, when they show up</li>
+      </ul>
+      <p class="error-code">ERR_DEVELOPER_RUNNING</p>
+    </div>
+    <nav id="contact" data-label="contactLabel" aria-label="Contact" hidden>
+      <a href="https://linkedin.macias.dev" target="_blank" rel="me noopener" data-t="linkedin">My LinkedIn</a>
+      <a href="https://github.macias.dev" target="_blank" rel="me noopener" data-t="github">My GitHub</a>
+    </nav>
+  </section>
+  <div id="options">
+    <button id="sound" type="button">Sound on</button>
+    <button id="info" type="button" aria-haspopup="dialog" data-t="info">Info</button>
+    <button id="theme" type="button">Theme: system</button>
+    <button id="language" type="button" lang="pt-BR" data-t="switchLanguage">Português</button>
+  </div>
+</main>
+
+<dialog id="about" aria-labelledby="aboutTitle">
+  <div>
+    <button id="close" type="button" data-label="closeLabel" aria-label="Close">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+    <header>
+      <canvas id="photo" role="img" data-label="photoLabel" aria-label="Pixel art ID photo of Adam Macias"></canvas>
+      <div>
+        <h2 id="aboutTitle" data-t="aboutTitle">From design to architecture</h2>
+        <p><strong>Adam Macias</strong><br><span data-t="roles">Software Architect, AI Engineer and Information Security Analyst</span></p>
+      </div>
+    </header>
+    <dl>
+      <div>
+        <dt data-t="design">Experience and interface</dt>
+        <dd data-t="designText">Consistent, accessible design systems and interfaces, built to evolve, with React, Next.js, Vue and Nuxt.</dd>
+      </div>
+      <div>
+        <dt data-t="back">Software architecture</dt>
+        <dd data-t="backText">APIs and BFF layers that connect product and business, with Node.js, NestJS and TypeScript end to end.</dd>
+      </div>
+      <div>
+        <dt data-t="infra">Cloud and DevOps</dt>
+        <dd data-t="infraText">Cloud infrastructure and continuous delivery with GitHub Actions, from first commit to production.</dd>
+      </div>
+      <div>
+        <dt data-t="ai">AI and security</dt>
+        <dd data-t="aiText">Process automation with AI models, and defensive security from the design stage.</dd>
+      </div>
+    </dl>
+    <footer>
+      <a href="https://linkedin.macias.dev" target="_blank" rel="me noopener" data-t="linkedin">My LinkedIn</a>
+      <a href="https://github.macias.dev" target="_blank" rel="me noopener" data-t="github">My GitHub</a>
+      <a href="https://github.com/adammacias/developerex" target="_blank" rel="noopener" data-t="source">Source code</a>
+    </footer>
+  </div>
+</dialog>
+
+<noscript><p>This game needs JavaScript, like almost everything Adam builds.</p></noscript>
+<script src="config.js" defer></script>
+<script src="strings.js" defer></script>
+<script src="sprites.js" defer></script>
+<script src="engine.js" defer></script>
+<script src="sound.js" defer></script>
+<script src="renderer.js" defer></script>
+<script src="game.js" defer></script>
+</body>
+</html>
