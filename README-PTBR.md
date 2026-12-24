@@ -81,3 +81,7 @@ npm, GitHub, Chrome e Claude são marcas de seus donos. Os desenhos são homenag
 ## Licença
 
 MIT, veja [LICENSE](LICENSE).
+
+---
+
+Em memória de minha amiga, Mara 🖤

@@ -81,3 +81,7 @@ npm, GitHub, Chrome and Claude are trademarks of their owners. The drawings are 
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+---
+
+In memory of my friend, Mara 🖤

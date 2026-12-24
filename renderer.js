@@ -249,6 +249,7 @@ class Renderer {
     if (this.darkness > 0.5) {
       this.repeat(distance, 70, 0.03, (x, i) => this.rect(light, x + noise(i) * 50, 16 + noise(i + 3) * 24, 2, 2));
       this.sprite("moon", this.width * 0.72, 18);
+      this.maraStar();
     }
     if (engine.effect !== "commits") {
       this.repeat(distance, 110, 0.2, (x, i) => this.sprite("cloud", x + noise(i + 1) * 60, 18 + noise(i) * 28));
@@ -266,6 +267,13 @@ class Renderer {
     this.repeat(distance, 17, 1, (x, i) => {
       this.rect(ink, x + noise(i) * 12, GROUND + 1 + Math.floor(noise(i + 5) * 7), 1 + Math.floor(noise(i + 2) * 3), 1);
     });
+  }
+
+  /** Mara's star. It is always here: it does not move with the sky, and no cloud covers it. */
+  maraStar() {
+    this.rect("#a88a5c", DEV_X + 9, 13, 5, 1);
+    this.rect("#a88a5c", DEV_X + 11, 11, 1, 5);
+    this.rect("#ffdca3", DEV_X + 10, 12, 3, 3);
   }
 
   effectBackground(engine) {
